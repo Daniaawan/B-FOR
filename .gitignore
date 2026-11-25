@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Model weights and training outputs (publish weights as GitHub Release assets)
+*.keras
+*.h5
+*.weights.h5
+*.ckpt*
+checkpoint
+training_checkpoints*/
+checkpoints/
+weights/
+logs/
+
+# Data and predictions
+data/
+predictions/
+*.json
+!assets/*.json
+
+# Full-resolution qualitative figure (README uses the compressed qualitative.jpg)
+assets/qualitative.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
