@@ -404,7 +404,7 @@ def write_coco_results_json_fpn(
 
     img_ids = coco.getImgIds()
     for n, img_id in enumerate(img_ids):
-        img = coco.loadImgs(img_id)[0]
+        img = coco.loadImgs([img_id])[0]
         image_name = img["file_name"]
         image_path = os.path.join(images_dir, image_name)
 
@@ -444,7 +444,7 @@ def write_coco_results_json_fpn(
                 continue
 
             results.append({
-                "image_id": int(img_id),
+                "image_id": img_id,  # keep the id type used by the annotation file (int or str)
                 "category_id": int(category_id),
                 "bbox": [x1, y1, w, h],   # COCO format
                 "score": float(s),
