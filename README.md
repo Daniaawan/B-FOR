@@ -7,7 +7,8 @@
 **BMVC 2026**
 
 [![Paper](https://img.shields.io/badge/arXiv-2608.29232-b31b1b.svg)](https://arxiv.org/abs/2608.29232)
-[![BMVC 2026](https://img.shields.io/badge/BMVC-2026-blue.svg)](https://bmvc2026.bmva.org/)
+[![BMVC 2026](https://img.shields.io/badge/BMVC-2026-blue.svg)](https://bmvc2026.bmva.org/proceedings/papers/paper_00664/)
+[![DOI](https://img.shields.io/badge/DOI-10.5244%2FC.40.172-informational.svg)](https://doi.org/10.5244/C.40.172)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.16%2B-orange.svg)](https://www.tensorflow.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -109,6 +110,7 @@ B-FOR/
 ├── train.py             # training entry point
 ├── evaluate.py          # evaluation entry point (AR@1/10/100/1000, IoU 0.5, by object size)
 ├── demo.py              # single-image inference + visualization
+├── tools/make_class_agnostic.py   # category_id = 1 conversion and COCO60 split
 └── assets/              # figures used in this README
 ```
 
@@ -134,20 +136,38 @@ Place them in `weights/`.
 
 ## Data
 
-Annotations must be in **COCO json format**. Class labels are ignored: every box is treated as a generic object.
+All annotations are in **COCO json format** and are made **class-agnostic**: every box is assigned `category_id = 1` ("object"). This is done for both training supervision and evaluation, so B-FOR never sees class labels, and recall is computed with `useCats = 0`.
 
 ```
 data/
 ├── VOC/JPEGImages/                      # VOC 2007+2012 images
-├── VOC/voc0712_train_all.json           # VOC20 training (COCO format)
+├── VOC/voc0712_train_all.json           # VOC20 training
 ├── VOC/voc0712_train_seen17.json        # VOC 17-class training split
 ├── VOC/voc0712_val_seen17.json
 ├── coco/train2017/  coco/val2017/
 └── coco/annotations/
-    ├── instances_train2017.json
-    ├── instances_val2017.json
-    └── instances_val2017_no_voc_classagnostic.json   # COCO60: val2017 without the 20 VOC classes
+    ├── instances_train2017_classagnostic.json
+    ├── instances_val2017_classagnostic.json
+    └── instances_val2017_no_voc_classagnostic.json   # COCO60
 ```
+
+**Making a file class-agnostic.** `tools/make_class_agnostic.py` sets every annotation to category 1:
+
+```bash
+python tools/make_class_agnostic.py \
+  --in  data/coco/annotations/instances_val2017.json \
+  --out data/coco/annotations/instances_val2017_classagnostic.json
+```
+
+**COCO60 (unseen categories for the VOC20 → COCO60 protocol).** The 20 COCO classes that overlap with PASCAL VOC are removed from COCO val2017, and only the 60 non-overlapping classes are kept in a separate evaluation file. The remaining boxes are then made class-agnostic:
+
+```bash
+python tools/make_class_agnostic.py --exclude-voc \
+  --in  data/coco/annotations/instances_val2017.json \
+  --out data/coco/annotations/instances_val2017_no_voc_classagnostic.json
+```
+
+The removed classes are: airplane, bicycle, bird, boat, bottle, bus, car, cat, chair, cow, dining table, dog, horse, motorcycle, person, potted plant, sheep, couch, train, tv. Because only the 60 unseen classes are in the ground truth, recall measures how well objects of categories never seen in training are found. Detections on VOC-class objects are not penalized, because AR does not count false positives.
 
 The unseen-category splits (VOC 17/3, COCO60, OI490) follow the protocol of Jaiswal et al., *Class-agnostic Object Detection*, WACV 2021.
 
@@ -200,11 +220,14 @@ python demo.py --model weights/model_trained_with_coco80.keras --image path/to/i
 ## Citation
 
 ```bibtex
-@inproceedings{batool2026bfor,
+@inproceedings{Batool_2026_BMVC,
+  author    = {Dania Batool and Liliana Lo Presti and Marco La Cascia and Filippo Vella},
   title     = {Background-Free Objectness Learning for Class-Agnostic Detection},
-  author    = {Batool, Dania and Lo Presti, Liliana and La Cascia, Marco and Vella, Filippo},
-  booktitle = {British Machine Vision Conference (BMVC)},
-  year      = {2026}
+  booktitle = {37th British Machine Vision Conference 2026, {BMVC} 2026, Lancaster, UK, November 23-26, 2026},
+  publisher = {BMVA},
+  year      = {2026},
+  doi       = {10.5244/C.40.172},
+  url       = {https://bmvc2026.bmva.org/proceedings/papers/paper_00664/}
 }
 ```
 
