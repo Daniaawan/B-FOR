@@ -6,7 +6,6 @@
 
 **BMVC 2026**
 
-[![Paper](https://img.shields.io/badge/arXiv-2608.29232-b31b1b.svg)](https://arxiv.org/abs/2608.29232)
 [![BMVC 2026](https://img.shields.io/badge/BMVC-2026-blue.svg)](https://bmvc2026.bmva.org/proceedings/papers/paper_00664/)
 [![DOI](https://img.shields.io/badge/DOI-10.5244%2FC.40.172-informational.svg)](https://doi.org/10.5244/C.40.172)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.16%2B-orange.svg)](https://www.tensorflow.org/)
