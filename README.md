@@ -8,8 +8,7 @@
 
 [![BMVC 2026](https://img.shields.io/badge/BMVC-2026-blue.svg)](https://bmvc2026.bmva.org/proceedings/papers/paper_00664/)
 [![DOI](https://img.shields.io/badge/DOI-10.5244%2FC.40.172-informational.svg)](https://doi.org/10.5244/C.40.172)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.16%2B-orange.svg)](https://www.tensorflow.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 
 <img src="assets/eccv_problem_diagram.png" width="95%">
 
