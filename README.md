@@ -6,7 +6,7 @@
 
 **BMVC 2026**
 
-[![Paper](https://img.shields.io/badge/BMVC-2026-blue.svg)](https://bmvc2026.bmva.org/proceedings/papers/paper_00664/)
+[![Paper](https://img.shields.io/badge/BMVC%20Paper)](https://bmvc2026.bmva.org/proceedings/papers/paper_00664/)
 [![DOI](https://img.shields.io/badge/DOI-10.5244%2FC.40.172-informational.svg)](https://doi.org/10.5244/C.40.172)
 
 
